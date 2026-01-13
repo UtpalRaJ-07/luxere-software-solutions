@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxEre Software Solutions | Premium IT & Development</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="LuxEre Software Solutions - Premium software development, stunning web experiences, and innovative mobile applications. Transform your business with cutting-edge technology.">
+    <meta name="keywords" content="software development, web development, mobile apps, IT solutions, cloud services, DevOps, LuxEre">
+    <meta name="author" content="LuxEre Software Solutions Pvt. Ltd.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LuxEre Software Solutions | Premium IT & Development">
+    <meta property="og:description" content="Transform your ideas into powerful digital realities with premium software solutions.">
+    <meta property="og:url" content="https://luxere.com">
+    <meta property="og:site_name" content="LuxEre Software Solutions">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LuxEre Software Solutions">
+    <meta name="twitter:description" content="Premium software development & digital solutions.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='20,2 38,20 20,38 2,20' fill='url(%23g)'/%3E%3Cpolygon points='20,10 30,20 20,30 10,20' fill='%23050505'/%3E%3Cpolygon points='20,15 25,20 20,25 15,20' fill='url(%23g)'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='20,2 38,20 20,38 2,20' fill='url(%23g)'/%3E%3C/svg%3E">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#050505">
+
+    <!-- External CSS first -->
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Critical Preloader CSS (inline AFTER external to override) -->
+    <style>
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+        }
+
+        .preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .preloader .preloader-content {
+            text-align: center;
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .preloader .spinner {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .spinner-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .ring1 {
+            border-top-color: #a855f7;
+            animation: spin 1s linear infinite;
+        }
+
+        .ring2 {
+            width: 120px;
+            height: 120px;
+            top: 15px;
+            left: 15px;
+            border-right-color: #06b6d4;
+            animation: spin 1.5s linear infinite reverse;
+        }
+
+        .ring3 {
+            width: 90px;
+            height: 90px;
+            top: 30px;
+            left: 30px;
+            border-bottom-color: #ec4899;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .logo-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+        }
+
+        .diamond {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #a855f7, #06b6d4);
+            transform: rotate(45deg);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .diamond-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 30px;
+            height: 30px;
+            background: #050505;
+        }
+
+        .diamond-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(135deg, #a855f7, #06b6d4);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: rotate(45deg) scale(1);
+                box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            }
+
+            50% {
+                transform: rotate(45deg) scale(1.1);
+                box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+            }
+        }
+
+        .loader-text {
+            font-family: Arial, sans-serif;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white !important;
+            margin-bottom: 30px;
+            letter-spacing: 5px;
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .loader-text span {
+            display: inline-block;
+            animation: fadeUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .loader-text span:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .loader-text span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loader-text span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .loader-text span:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .loader-text span:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .loader-text span:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 0 auto;
+            overflow: hidden;
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #a855f7, #06b6d4);
+            width: 0%;
+            animation: load 2s ease-in-out forwards;
+        }
+
+        @keyframes load {
+            to {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="no-scroll">
+    <!-- Cursor Effects -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Preloader with inline styles to guarantee visibility -->
+    <div id="luxere-preloader"
+        style="position:fixed;top:0;left:0;width:100%;height:100%;background:#050505;display:flex;align-items:center;justify-content:center;z-index:999999;">
+        <div style="text-align:center;">
+            <!-- Spinner -->
+            <div style="width:150px;height:150px;margin:0 auto 30px;position:relative;">
+                <div
+                    style="position:absolute;width:100%;height:100%;border-radius:50%;border:4px solid transparent;border-top-color:#a855f7;animation:lux-spin 1s linear infinite;">
+                </div>
+                <div
+                    style="position:absolute;width:120px;height:120px;top:15px;left:15px;border-radius:50%;border:4px solid transparent;border-right-color:#06b6d4;animation:lux-spin 1.5s linear infinite reverse;">
+                </div>
+                <div
+                    style="position:absolute;width:90px;height:90px;top:30px;left:30px;border-radius:50%;border:4px solid transparent;border-bottom-color:#ec4899;animation:lux-spin 2s linear infinite;">
+                </div>
+                <!-- Diamond logo -->
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;">
+                    <div
+                        style="width:100%;height:100%;background:linear-gradient(135deg,#a855f7,#06b6d4);transform:rotate(45deg);animation:lux-pulse 1.5s ease-in-out infinite;">
+                    </div>
+                    <div
+                        style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:30px;height:30px;background:#050505;">
+                    </div>
+                    <div
+                        style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:15px;height:15px;background:linear-gradient(135deg,#a855f7,#06b6d4);">
+                    </div>
+                </div>
+            </div>
+            <!-- Text -->
+            <div
+                style="font-family:Arial,sans-serif;font-size:2.5rem;font-weight:bold;color:white;margin-bottom:30px;letter-spacing:5px;">
+                <span
+                    style="display:inline-block;animation:lux-fadeUp 0.5s ease forwards;animation-delay:0.1s;opacity:0;">L</span><span
+                    style="display:inline-block;animation:lux-fadeUp 0.5s ease forwards;animation-delay:0.2s;opacity:0;">u</span><span
+                    style="display:inline-block;animation:lux-fadeUp 0.5s ease forwards;animation-delay:0.3s;opacity:0;">x</span><span
+                    style="display:inline-block;animation:lux-fadeUp 0.5s ease forwards;animation-delay:0.4s;opacity:0;">E</span><span
+                    style="display:inline-block;animation:lux-fadeUp 0.5s ease forwards;animation-delay:0.5s;opacity:0;">r</span><span
+                    style="display:inline-block;animation:lux-fadeUp 0.5s ease forwards;animation-delay:0.6s;opacity:0;">e</span>
+            </div>
+            <!-- Progress bar -->
+            <div
+                style="width:200px;height:4px;background:rgba(255,255,255,0.1);border-radius:10px;margin:0 auto;overflow:hidden;">
+                <div
+                    style="height:100%;background:linear-gradient(90deg,#a855f7,#06b6d4);width:0%;animation:lux-load 2.5s ease-in-out forwards;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes lux-spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes lux-pulse {
+
+            0%,
+            100% {
+                transform: rotate(45deg) scale(1);
+                box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            }
+
+            50% {
+                transform: rotate(45deg) scale(1.1);
+                box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+            }
+        }
+
+        @keyframes lux-fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lux-load {
+            to {
+                width: 100%;
+            }
+        }
+
+        #luxere-preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+    </style>
+    </div>
+    </div>
+
+    <!-- Particle Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#" class="logo magnetic" aria-label="LuxEre - Go to homepage">
+                <div class="logo-mark">
+                    <svg viewBox="0 0 40 40" class="logo-diamond" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#a855f7" />
+                                <stop offset="100%" stop-color="#7c3aed" />
+                            </linearGradient>
+                        </defs>
+                        <polygon points="20,2 38,20 20,38 2,20" fill="url(#navLogoGrad)" />
+                        <polygon points="20,10 30,20 20,30 10,20" fill="#0a0a0a" />
+                        <polygon points="20,15 25,20 20,25 15,20" fill="url(#navLogoGrad)" />
+                    </svg>
+                </div>
+                <span class="logo-text">LuxEre</span>
+            </a>
+            <div class="nav-center" role="menubar">
+                <a href="#home" class="nav-link active" data-text="Home" role="menuitem">Home</a>
+                <a href="#services" class="nav-link" data-text="Services" role="menuitem">Services</a>
+                <a href="#portfolio" class="nav-link" data-text="Portfolio" role="menuitem">Portfolio</a>
+                <a href="#about" class="nav-link" data-text="About" role="menuitem">About</a>
+                <a href="#careers" class="nav-link" data-text="Careers" role="menuitem">Careers</a>
+                <a href="#contact" class="nav-link" data-text="Contact" role="menuitem">Contact</a>
+            </div>
+            <button class="btn-cta magnetic" data-modal="contact" aria-label="Open contact form">
+                <span>Let's Talk</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="nav-toggle magnetic" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation menu">
+        <div class="menu-bg"></div>
+        <div class="menu-content">
+            <a href="#home" class="menu-link">Home</a>
+            <a href="#services" class="menu-link">Services</a>
+            <a href="#portfolio" class="menu-link">Portfolio</a>
+            <a href="#about" class="menu-link">About</a>
+            <a href="#careers" class="menu-link">Careers</a>
+            <a href="#contact" class="menu-link">Contact</a>
+            <div class="menu-footer">
+                <a href="mailto:LuxEreSoftwareSolutions@gmail.com">LuxEreSoftwareSolutions@gmail.com</a>
+                <div class="menu-social">
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="gradient-sphere sphere-1"></div>
+            <div class="gradient-sphere sphere-2"></div>
+            <div class="gradient-sphere sphere-3"></div>
+            <div class="noise-overlay"></div>
+            <div class="grid-lines"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <div class="status-dot"></div>
+                    <span class="typewriter"></span>
+                </div>
+
+                <h1 class="hero-title">
+                    <div class="title-line">
+                        <span class="word" data-text="We">We</span>
+                        <span class="word" data-text="Build">Build</span>
+                    </div>
+                    <div class="title-line">
+                        <span class="word gradient-text" data-text="Digital">Digital</span>
+                        <span class="word gradient-text" data-text="Excellence">Excellence</span>
+                    </div>
+                </h1>
+
+                <p class="hero-desc">
+                    Premium software solutions, stunning web experiences, and innovative mobile applications that
+                    transform your business.
+                </p>
+
+                <div class="hero-actions">
+                    <button class="btn-primary magnetic" data-modal="contact">
+                        <span class="btn-content">
+                            <span class="btn-text">Start Project</span>
+                            <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+                        </span>
+                        <div class="btn-bg"></div>
+                        <div class="btn-shine"></div>
+                    </button>
+                    <button class="btn-secondary magnetic" data-modal="services">
+                        <span class="btn-text">Explore Services</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="code-sphere">
+                    <div class="sphere-ring ring-1"></div>
+                    <div class="sphere-ring ring-2"></div>
+                    <div class="sphere-ring ring-3"></div>
+                    <div class="sphere-core">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="floating-icons">
+                        <span class="float-icon" style="--delay: 0s; --x: -80px; --y: -60px;"><i
+                                class="fab fa-react"></i></span>
+                        <span class="float-icon" style="--delay: 0.5s; --x: 90px; --y: -40px;"><i
+                                class="fab fa-node-js"></i></span>
+                        <span class="float-icon" style="--delay: 1s; --x: -70px; --y: 70px;"><i
+                                class="fab fa-python"></i></span>
+                        <span class="float-icon" style="--delay: 1.5s; --x: 80px; --y: 60px;"><i
+                                class="fab fa-aws"></i></span>
+                        <span class="float-icon" style="--delay: 2s; --x: 0px; --y: -90px;"><i
+                                class="fab fa-angular"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-cta">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" aria-label="Company Statistics">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-count="50">
+                    <div class="stat-icon"><i class="fas fa-project-diagram" aria-hidden="true"></i></div>
+                    <div class="stat-number"><span class="counter">0</span>+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-item" data-count="30">
+                    <div class="stat-icon"><i class="fas fa-smile" aria-hidden="true"></i></div>
+                    <div class="stat-number"><span class="counter">0</span>+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item" data-count="15">
+                    <div class="stat-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                    <div class="stat-number"><span class="counter">0</span>+</div>
+                    <div class="stat-label">Team Members</div>
+                </div>
+                <div class="stat-item" data-count="24">
+                    <div class="stat-icon"><i class="fas fa-headset" aria-hidden="true"></i></div>
+                    <div class="stat-number"><span class="counter">0</span>/7</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section - Compact with Modal -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-intro">
+                <span class="section-label">Services</span>
+                <h2 class="section-title">What We <span class="gradient-text">Create</span></h2>
+            </div>
+
+            <div class="services-showcase">
+                <div class="service-item" data-service="web">
+                    <div class="service-number">01</div>
+                    <div class="service-info">
+                        <h3>Web Development</h3>
+                        <p>Stunning websites & web apps</p>
+                    </div>
+                    <button class="service-expand magnetic" aria-label="Learn more about Web Development">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="service-line"></div>
+                </div>
+
+                <div class="service-item" data-service="mobile">
+                    <div class="service-number">02</div>
+                    <div class="service-info">
+                        <h3>Mobile Apps</h3>
+                        <p>iOS & Android applications</p>
+                    </div>
+                    <button class="service-expand magnetic" aria-label="Learn more about Mobile Apps">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="service-line"></div>
+                </div>
+
+                <div class="service-item" data-service="software">
+                    <div class="service-number">03</div>
+                    <div class="service-info">
+                        <h3>Custom Software</h3>
+                        <p>Tailored business solutions</p>
+                    </div>
+                    <button class="service-expand magnetic" aria-label="Learn more about Custom Software">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="service-line"></div>
+                </div>
+
+                <div class="service-item" data-service="cloud">
+                    <div class="service-number">04</div>
+                    <div class="service-info">
+                        <h3>Cloud & DevOps</h3>
+                        <p>Scalable infrastructure</p>
+                    </div>
+                    <button class="service-expand magnetic" aria-label="Learn more about Cloud & DevOps">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="service-line"></div>
+                </div>
+
+                <div class="service-item featured" data-service="maintenance">
+                    <div class="service-badge">Popular</div>
+                    <div class="service-number">05</div>
+                    <div class="service-info">
+                        <h3>Monthly Maintenance</h3>
+                        <p>24/7 support & updates</p>
+                    </div>
+                    <button class="service-expand magnetic" aria-label="Learn more about Monthly Maintenance">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="service-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio" aria-label="Our Work">
+        <div class="container">
+            <div class="section-intro">
+                <span class="section-label">Portfolio</span>
+                <h2 class="section-title">Our <span class="gradient-text">Work</span></h2>
+                <p class="portfolio-desc">Showcasing some of our finest digital creations</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <article class="portfolio-item" data-category="web">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <i class="fas fa-globe" aria-hidden="true"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <span class="portfolio-category">Web Development</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>E-Commerce Platform</h3>
+                        <p>Full-stack online shopping experience with payment integration</p>
+                        <div class="portfolio-tech">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="portfolio-item" data-category="mobile">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <span class="portfolio-category">Mobile App</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Fitness Tracking App</h3>
+                        <p>Cross-platform health & fitness application</p>
+                        <div class="portfolio-tech">
+                            <span>Flutter</span>
+                            <span>Firebase</span>
+                            <span>REST API</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="portfolio-item" data-category="software">
+                    <div class="portfolio-image">
+                        <div class="portfolio-placeholder">
+                            <i class="fas fa-cogs" aria-hidden="true"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <span class="portfolio-category">Custom Software</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>CRM Dashboard</h3>
+                        <p>Enterprise customer relationship management system</p>
+                        <div class="portfolio-tech">
+                            <span>Vue.js</span>
+                            <span>Python</span>
+                            <span>PostgreSQL</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" aria-label="Client Testimonials">
+        <div class="container">
+            <div class="section-intro">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">What Clients <span class="gradient-text">Say</span></h2>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon"><i class="fas fa-quote-left" aria-hidden="true"></i></div>
+                        <p>"LuxEre transformed our outdated system into a modern, efficient platform. Their attention to detail and commitment to quality is unmatched."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Rahul Sharma</h4>
+                            <span>CEO, TechStart India</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon"><i class="fas fa-quote-left" aria-hidden="true"></i></div>
+                        <p>"The mobile app they built for us exceeded all expectations. Smooth, fast, and our users love it. Highly recommend their services!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Priya Patel</h4>
+                            <span>Founder, HealthFirst</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="quote-icon"><i class="fas fa-quote-left" aria-hidden="true"></i></div>
+                        <p>"Professional team, transparent communication, and delivered on time. LuxEre is now our go-to partner for all development needs."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Amit Kumar</h4>
+                            <span>CTO, FinanceHub</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating" aria-label="5 out of 5 stars">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Compact -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-label">About</span>
+                    <h2 class="section-title">Your Technology <span class="gradient-text">Partner</span></h2>
+                    <p class="about-text">
+                        LuxEre Software Solutions transforms visionary ideas into powerful digital realities. We combine
+                        cutting-edge technology with creative excellence to deliver solutions that drive real business
+                        impact.
+                    </p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon"><i class="fas fa-bolt"></i></div>
+                            <span>Agile Process</span>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon"><i class="fas fa-shield-alt"></i></div>
+                            <span>Quality First</span>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon"><i class="fas fa-rocket"></i></div>
+                            <span>Innovation</span>
+                        </div>
+                    </div>
+                    <button class="btn-outline magnetic" data-modal="process">
+                        <span>Our Process</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="about-visual">
+                    <div class="tech-orbit">
+                        <div class="orbit-center">
+                            <div class="center-glow"></div>
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="orbit-ring orbit-1">
+                            <div class="orbit-item" style="--angle: 0deg;"><i class="fab fa-react"></i></div>
+                            <div class="orbit-item" style="--angle: 120deg;"><i class="fab fa-node-js"></i></div>
+                            <div class="orbit-item" style="--angle: 240deg;"><i class="fab fa-python"></i></div>
+                        </div>
+                        <div class="orbit-ring orbit-2">
+                            <div class="orbit-item" style="--angle: 60deg;"><i class="fab fa-aws"></i></div>
+                            <div class="orbit-item" style="--angle: 180deg;"><i class="fab fa-docker"></i></div>
+                            <div class="orbit-item" style="--angle: 300deg;"><i class="fab fa-vuejs"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section id="careers" class="careers">
+        <div class="container">
+            <div class="section-intro">
+                <span class="section-label">Careers</span>
+                <h2 class="section-title">Join Our <span class="gradient-text">Team</span></h2>
+                <p class="careers-desc">We're looking for talented developers to build amazing solutions. Be part of
+                    something extraordinary.</p>
+            </div>
+
+            <div class="careers-content">
+                <div class="careers-info">
+                    <div class="career-benefit">
+                        <div class="benefit-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="benefit-text">
+                            <h4>Remote Friendly</h4>
+                            <p>Work from anywhere in the world</p>
+                        </div>
+                    </div>
+                    <div class="career-benefit">
+                        <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="benefit-text">
+                            <h4>Growth Opportunities</h4>
+                            <p>Learn and grow with exciting projects</p>
+                        </div>
+                    </div>
+                    <div class="career-benefit">
+                        <div class="benefit-icon"><i class="fas fa-users"></i></div>
+                        <div class="benefit-text">
+                            <h4>Great Team</h4>
+                            <p>Collaborate with skilled professionals</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="careers-cta">
+                    <button class="btn-primary magnetic" data-modal="careers">
+                        <span class="btn-content">
+                            <span class="btn-text">Apply Now</span>
+                            <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+                        </span>
+                        <div class="btn-bg"></div>
+                        <div class="btn-shine"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Compact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <span class="section-label">Contact</span>
+                <h2 class="section-title">Let's Build Something <span class="gradient-text">Amazing</span></h2>
+                <p class="contact-desc">Ready to transform your ideas into reality? Get in touch.</p>
+
+                <div class="contact-options">
+                    <a href="mailto:LuxEreSoftwareSolutions@gmail.com" class="contact-card magnetic">
+                        <div class="card-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="card-info">
+                            <span class="card-label">Email</span>
+                            <span class="card-value">LuxEreSoftwareSolutions@...</span>
+                        </div>
+                        <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="card-glow"></div>
+                    </a>
+
+                    <a href="tel:+919353096264" class="contact-card magnetic">
+                        <div class="card-icon"><i class="fas fa-phone"></i></div>
+                        <div class="card-info">
+                            <span class="card-label">Phone</span>
+                            <span class="card-value">+91 93530 96264</span>
+                        </div>
+                        <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="card-glow"></div>
+                    </a>
+
+                    <button class="contact-card primary magnetic" data-modal="contact">
+                        <div class="card-icon"><i class="fas fa-paper-plane"></i></div>
+                        <div class="card-info">
+                            <span class="card-label">Start a Project</span>
+                            <span class="card-value">Send us a message</span>
+                        </div>
+                        <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+                        <div class="card-glow"></div>
+                    </button>
+                </div>
+
+                <div class="contact-social">
+                    <a href="#" class="social-link magnetic" aria-label="LinkedIn"><i
+                            class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-mark">
+                            <svg viewBox="0 0 40 40" class="logo-diamond">
+                                <polygon points="20,2 38,20 20,38 2,20" fill="url(#navLogoGrad)" />
+                                <polygon points="20,10 30,20 20,30 10,20" fill="#0a0a0a" />
+                                <polygon points="20,15 25,20 20,25 15,20" fill="url(#navLogoGrad)" />
+                            </svg>
+                        </div>
+                        <span class="logo-text">LuxEre</span>
+                    </a>
+                    <p>LuxEre Software Solutions Pvt. Ltd.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#services">Services</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#about">About</a>
+                    <a href="#careers">Careers</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LuxEre Software Solutions Pvt. Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS - Disabled for now, will add back later -->
+
+    <!-- Services Modal -->
+    <div class="modal" id="modal-services">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content services-modal">
+                <button class="modal-close magnetic" aria-label="Close services modal"><i
+                        class="fas fa-times"></i></button>
+                <div class="modal-header">
+                    <span class="modal-label">Our Services</span>
+                    <h3>What We <span class="gradient-text">Offer</span></h3>
+                </div>
+                <div class="modal-body">
+                    <div class="service-tabs">
+                        <button class="tab-btn active" data-tab="web">Web</button>
+                        <button class="tab-btn" data-tab="mobile">Mobile</button>
+                        <button class="tab-btn" data-tab="software">Software</button>
+                        <button class="tab-btn" data-tab="cloud">Cloud</button>
+                        <button class="tab-btn" data-tab="maintenance">Support</button>
+                    </div>
+                    <div class="tab-content active" id="tab-web">
+                        <div class="tab-icon"><i class="fas fa-globe"></i></div>
+                        <h4>Web Development</h4>
+                        <p>We create stunning, high-performance websites and web applications using cutting-edge
+                            technologies.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Corporate Websites</li>
+                            <li><i class="fas fa-check"></i> E-commerce Platforms</li>
+                            <li><i class="fas fa-check"></i> Progressive Web Apps</li>
+                            <li><i class="fas fa-check"></i> Custom Web Solutions</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="tab-mobile">
+                        <div class="tab-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h4>Mobile Applications</h4>
+                        <p>Native and cross-platform mobile apps that deliver exceptional user experiences.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> iOS Development</li>
+                            <li><i class="fas fa-check"></i> Android Development</li>
+                            <li><i class="fas fa-check"></i> React Native / Flutter</li>
+                            <li><i class="fas fa-check"></i> App Store Optimization</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="tab-software">
+                        <div class="tab-icon"><i class="fas fa-code"></i></div>
+                        <h4>Custom Software</h4>
+                        <p>Bespoke software solutions engineered to solve your unique business challenges.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Enterprise Applications</li>
+                            <li><i class="fas fa-check"></i> API Development</li>
+                            <li><i class="fas fa-check"></i> System Integration</li>
+                            <li><i class="fas fa-check"></i> Legacy Modernization</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="tab-cloud">
+                        <div class="tab-icon"><i class="fas fa-cloud"></i></div>
+                        <h4>Cloud & DevOps</h4>
+                        <p>Scalable cloud infrastructure and DevOps services for modern businesses.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Cloud Migration</li>
+                            <li><i class="fas fa-check"></i> AWS / Azure / GCP</li>
+                            <li><i class="fas fa-check"></i> CI/CD Pipelines</li>
+                            <li><i class="fas fa-check"></i> Infrastructure as Code</li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="tab-maintenance">
+                        <div class="tab-icon"><i class="fas fa-tools"></i></div>
+                        <h4>Monthly Maintenance</h4>
+                        <p>Comprehensive support and maintenance to keep your systems running flawlessly.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> 24/7 Monitoring</li>
+                            <li><i class="fas fa-check"></i> Security Updates</li>
+                            <li><i class="fas fa-check"></i> Performance Optimization</li>
+                            <li><i class="fas fa-check"></i> Regular Backups</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary magnetic" data-modal="contact">
+                        <span class="btn-text">Get Started</span>
+                        <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Process Modal -->
+    <div class="modal" id="modal-process">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content process-modal">
+                <button class="modal-close magnetic" aria-label="Close process modal"><i
+                        class="fas fa-times"></i></button>
+                <div class="modal-header">
+                    <span class="modal-label">How We Work</span>
+                    <h3>Our <span class="gradient-text">Process</span></h3>
+                </div>
+                <div class="modal-body">
+                    <div class="process-steps-new">
+                        <div class="process-card" data-step="1">
+                            <div class="card-glow-effect"></div>
+                            <div class="step-icon">
+                                <i class="fas fa-search"></i>
+                                <div class="icon-ring"></div>
+                            </div>
+                            <div class="step-number">01</div>
+                            <h4>Discovery</h4>
+                            <p>Understanding your vision, goals, and requirements through collaborative discussions.</p>
+                            <div class="step-connector">
+                                <svg viewBox="0 0 100 20">
+                                    <path d="M0,10 Q50,10 100,10" class="connector-path" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="process-card" data-step="2">
+                            <div class="card-glow-effect"></div>
+                            <div class="step-icon">
+                                <i class="fas fa-pencil-ruler"></i>
+                                <div class="icon-ring"></div>
+                            </div>
+                            <div class="step-number">02</div>
+                            <h4>Design</h4>
+                            <p>Creating stunning UI/UX designs and interactive prototypes for your approval.</p>
+                            <div class="step-connector">
+                                <svg viewBox="0 0 100 20">
+                                    <path d="M0,10 Q50,10 100,10" class="connector-path" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="process-card" data-step="3">
+                            <div class="card-glow-effect"></div>
+                            <div class="step-icon">
+                                <i class="fas fa-code"></i>
+                                <div class="icon-ring"></div>
+                            </div>
+                            <div class="step-number">03</div>
+                            <h4>Development</h4>
+                            <p>Building your solution using agile methodology with regular updates.</p>
+                            <div class="step-connector">
+                                <svg viewBox="0 0 100 20">
+                                    <path d="M0,10 Q50,10 100,10" class="connector-path" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="process-card" data-step="4">
+                            <div class="card-glow-effect"></div>
+                            <div class="step-icon">
+                                <i class="fas fa-rocket"></i>
+                                <div class="icon-ring"></div>
+                            </div>
+                            <div class="step-number">04</div>
+                            <h4>Launch & Support</h4>
+                            <p>Deploying your product and providing ongoing maintenance and support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal - Ultra Premium -->
+    <div class="modal" id="modal-contact">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content contact-modal-premium">
+                <!-- Animated Background -->
+                <div class="modal-bg-effects">
+                    <div class="floating-orb orb-1"></div>
+                    <div class="floating-orb orb-2"></div>
+                    <div class="floating-orb orb-3"></div>
+                    <div class="grid-pattern"></div>
+                    <div class="glow-line glow-top"></div>
+                    <div class="glow-line glow-bottom"></div>
+                </div>
+
+                <button class="modal-close-premium magnetic" aria-label="Close contact form">
+                    <span class="close-icon"></span>
+                </button>
+
+                <div class="modal-header-premium">
+                    <div class="header-badge">
+                        <div class="badge-dot"></div>
+                        <span>Get In Touch</span>
+                    </div>
+                    <h3 class="header-title">
+                        <span class="title-word">Start</span>
+                        <span class="title-word">Your</span>
+                        <span class="title-word gradient-text">Project</span>
+                    </h3>
+                    <p class="header-subtitle">Let's build something extraordinary together</p>
+                </div>
+
+                <div class="modal-body-premium">
+                    <form id="contactForm" class="contact-form-premium">
+                        <div class="form-grid">
+                            <div class="form-field" data-field="name">
+                                <div class="field-wrapper">
+                                    <div class="field-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <input type="text" id="name" required autocomplete="off">
+                                    <label for="name">Your Name</label>
+                                    <div class="field-border">
+                                        <div class="border-glow"></div>
+                                    </div>
+                                    <div class="field-highlight"></div>
+                                </div>
+                                <div class="field-error">Please enter your name</div>
+                            </div>
+
+                            <div class="form-field" data-field="email">
+                                <div class="field-wrapper">
+                                    <div class="field-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <input type="email" id="email" required autocomplete="off">
+                                    <label for="email">Email Address</label>
+                                    <div class="field-border">
+                                        <div class="border-glow"></div>
+                                    </div>
+                                    <div class="field-highlight"></div>
+                                </div>
+                                <div class="field-error">Please enter a valid email</div>
+                            </div>
+
+                            <div class="form-field" data-field="phone">
+                                <div class="field-wrapper">
+                                    <div class="field-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <input type="tel" id="phone" autocomplete="off">
+                                    <label for="phone">Phone Number</label>
+                                    <div class="field-border">
+                                        <div class="border-glow"></div>
+                                    </div>
+                                    <div class="field-highlight"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-field" data-field="service">
+                                <div class="field-wrapper select-wrapper">
+                                    <div class="field-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <select id="service" required>
+                                        <option value="" disabled selected></option>
+                                        <option value="web">Web Development</option>
+                                        <option value="mobile">Mobile App Development</option>
+                                        <option value="software">Custom Software</option>
+                                        <option value="cloud">Cloud & DevOps</option>
+                                        <option value="consulting">IT Consulting</option>
+                                        <option value="maintenance">Monthly Maintenance</option>
+                                    </select>
+                                    <label for="service">Service Interested In</label>
+                                    <div class="field-border">
+                                        <div class="border-glow"></div>
+                                    </div>
+                                    <div class="select-arrow">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="field-error">Please select a service</div>
+                            </div>
+
+                            <div class="form-field full-width" data-field="budget">
+                                <div class="field-wrapper select-wrapper">
+                                    <div class="field-icon">
+                                        <i class="fas fa-wallet"></i>
+                                    </div>
+                                    <select id="budget" required>
+                                        <option value="" disabled selected></option>
+                                        <option value="50k-2l">₹50,000 - ₹2,00,000</option>
+                                        <option value="2l-5l">₹2,00,000 - ₹5,00,000</option>
+                                        <option value="5l-10l">₹5,00,000 - ₹10,00,000</option>
+                                        <option value="10l+">₹10,00,000+</option>
+                                        <option value="discuss">Let's Discuss</option>
+                                    </select>
+                                    <label for="budget">Project Budget</label>
+                                    <div class="field-border">
+                                        <div class="border-glow"></div>
+                                    </div>
+                                    <div class="select-arrow">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="field-error">Please select a budget range</div>
+                            </div>
+
+                            <div class="form-field full-width" data-field="message">
+                                <div class="field-wrapper textarea-wrapper">
+                                    <div class="field-icon">
+                                        <i class="fas fa-comment-dots"></i>
+                                    </div>
+                                    <textarea id="message" rows="4" required></textarea>
+                                    <label for="message">Tell us about your project</label>
+                                    <div class="field-border">
+                                        <div class="border-glow"></div>
+                                    </div>
+                                    <div class="char-counter"><span id="charCount">0</span>/500</div>
+                                </div>
+                                <div class="field-error">Please describe your project</div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn-premium magnetic">
+                            <div class="btn-bg-gradient"></div>
+                            <div class="btn-shine"></div>
+                            <div class="btn-content">
+                                <span class="btn-text">Send Message</span>
+                                <span class="btn-icon">
+                                    <i class="fas fa-paper-plane"></i>
+                                </span>
+                            </div>
+                            <div class="btn-loading">
+                                <div class="loading-spinner"></div>
+                                <span>Sending...</span>
+                            </div>
+                            <div class="btn-success">
+                                <i class="fas fa-check"></i>
+                                <span>Sent!</span>
+                            </div>
+                        </button>
+
+                        <div class="form-footer">
+                            <div class="response-time">
+                                <i class="fas fa-bolt"></i>
+                                <span>We respond within 24 hours</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Careers Application Modal -->
+    <div class="modal" id="modal-careers">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content careers-modal">
+                <button class="modal-close magnetic" aria-label="Close careers modal"><i
+                        class="fas fa-times"></i></button>
+
+                <div class="modal-header">
+                    <span class="modal-label">Join LuxEre</span>
+                    <h3>Apply for a <span class="gradient-text">Position</span></h3>
+                    <p class="modal-subtitle">Fill in your details and we'll get back to you</p>
+                </div>
+
+                <!-- Social Login Options -->
+                <div class="social-login-section">
+                    <p class="social-login-text">Quick apply with</p>
+                    <div class="social-login-buttons">
+                        <button type="button" class="social-login-btn google-btn" id="googleLoginBtn">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="#4285F4"
+                                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853"
+                                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05"
+                                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                                <path fill="#EA4335"
+                                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                            </svg>
+                            <span>Continue with Google</span>
+                        </button>
+                    </div>
+                    <div class="divider">
+                        <span>or fill manually</span>
+                    </div>
+                </div>
+
+                <div class="modal-body">
+                    <form id="careersForm" class="careers-form">
+                        <!-- Personal Information -->
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-user"></i> Personal Information</h4>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="applicantName">Full Name *</label>
+                                    <input type="text" id="applicantName" name="name" required
+                                        placeholder="Your full name">
+                                </div>
+                                <div class="form-field">
+                                    <label for="applicantEmail">Email Address *</label>
+                                    <input type="email" id="applicantEmail" name="email" required
+                                        placeholder="your@email.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="applicantPhone">Phone Number *</label>
+                                    <input type="tel" id="applicantPhone" name="phone" required
+                                        placeholder="+91 XXXXX XXXXX">
+                                </div>
+                                <div class="form-field">
+                                    <label for="applicantLocation">Location *</label>
+                                    <input type="text" id="applicantLocation" name="location" required
+                                        placeholder="City, Country">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Professional Links -->
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-link"></i> Professional Links</h4>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="linkedinProfile">LinkedIn Profile *</label>
+                                    <input type="url" id="linkedinProfile" name="linkedin" required
+                                        placeholder="https://linkedin.com/in/yourprofile">
+                                </div>
+                                <div class="form-field">
+                                    <label for="githubProfile">GitHub Profile *</label>
+                                    <input type="url" id="githubProfile" name="github" required
+                                        placeholder="https://github.com/yourusername">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="portfolioLink">Portfolio / Website</label>
+                                    <input type="url" id="portfolioLink" name="portfolio"
+                                        placeholder="https://yourportfolio.com">
+                                </div>
+                                <div class="form-field">
+                                    <label for="resumeLink">Resume Link (Google Drive/Dropbox) *</label>
+                                    <input type="url" id="resumeLink" name="resume" required
+                                        placeholder="https://drive.google.com/...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-graduation-cap"></i> Education</h4>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="highestQualification">Highest Qualification *</label>
+                                    <select id="highestQualification" name="qualification" required>
+                                        <option value="">Select qualification</option>
+                                        <option value="High School">High School</option>
+                                        <option value="Diploma">Diploma</option>
+                                        <option value="Bachelor's Degree">Bachelor's Degree (B.Tech/B.E/BCA/B.Sc)
+                                        </option>
+                                        <option value="Master's Degree">Master's Degree (M.Tech/MCA/M.Sc)</option>
+                                        <option value="PhD">PhD</option>
+                                        <option value="Self-Taught">Self-Taught / Bootcamp</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="collegeName">College/University Name *</label>
+                                    <input type="text" id="collegeName" name="college" required
+                                        placeholder="Your institution name">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="graduationYear">Graduation Year *</label>
+                                    <select id="graduationYear" name="gradYear" required>
+                                        <option value="">Select year</option>
+                                        <option value="2025">2025 (Expected)</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                        <option value="2019">2019</option>
+                                        <option value="2018">2018</option>
+                                        <option value="Before 2018">Before 2018</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="cgpaPercentage">CGPA / Percentage *</label>
+                                    <input type="text" id="cgpaPercentage" name="cgpa" required
+                                        placeholder="e.g., 8.5 CGPA or 85%">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-briefcase"></i> Experience</h4>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="experienceLevel">Experience Level *</label>
+                                    <select id="experienceLevel" name="experience" required>
+                                        <option value="">Select experience</option>
+                                        <option value="Fresher">Fresher (0-1 years)</option>
+                                        <option value="Junior">Junior (1-2 years)</option>
+                                        <option value="Mid-Level">Mid-Level (2-4 years)</option>
+                                        <option value="Senior">Senior (4-6 years)</option>
+                                        <option value="Lead">Lead/Principal (6+ years)</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="currentCompany">Current/Last Company</label>
+                                    <input type="text" id="currentCompany" name="company"
+                                        placeholder="Company name (if any)">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="currentRole">Current/Last Role</label>
+                                    <input type="text" id="currentRole" name="role"
+                                        placeholder="e.g., Frontend Developer">
+                                </div>
+                                <div class="form-field">
+                                    <label for="noticePeriod">Notice Period *</label>
+                                    <select id="noticePeriod" name="notice" required>
+                                        <option value="">Select notice period</option>
+                                        <option value="Immediate">Immediate</option>
+                                        <option value="15 Days">15 Days</option>
+                                        <option value="1 Month">1 Month</option>
+                                        <option value="2 Months">2 Months</option>
+                                        <option value="3 Months">3 Months</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills & Position -->
+                        <div class="form-section">
+                            <h4 class="form-section-title"><i class="fas fa-code"></i> Skills & Position</h4>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="applyingFor">Applying For *</label>
+                                    <select id="applyingFor" name="position" required>
+                                        <option value="">Select position</option>
+                                        <option value="Frontend Developer">Frontend Developer</option>
+                                        <option value="Backend Developer">Backend Developer</option>
+                                        <option value="Full Stack Developer">Full Stack Developer</option>
+                                        <option value="Mobile App Developer">Mobile App Developer</option>
+                                        <option value="UI/UX Designer">UI/UX Designer</option>
+                                        <option value="DevOps Engineer">DevOps Engineer</option>
+                                        <option value="QA Engineer">QA Engineer</option>
+                                        <option value="Project Manager">Project Manager</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="expectedSalary">Expected Salary (Monthly)</label>
+                                    <input type="text" id="expectedSalary" name="salary" placeholder="e.g., 50,000 INR">
+                                </div>
+                            </div>
+                            <div class="form-field full-width">
+                                <label for="primarySkills">Primary Skills * (comma separated)</label>
+                                <input type="text" id="primarySkills" name="skills" required
+                                    placeholder="e.g., React, Node.js, Python, AWS, MongoDB">
+                            </div>
+                            <div class="form-field full-width">
+                                <label for="whyJoin">Why do you want to join LuxEre? *</label>
+                                <textarea id="whyJoin" name="whyJoin" required rows="3"
+                                    placeholder="Tell us why you're interested in joining our team..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary submit-btn-premium magnetic">
+                                <span class="btn-text">Submit Application</span>
+                                <span class="btn-icon"><i class="fas fa-paper-plane"></i></span>
+                                <div class="btn-bg"></div>
+                                <div class="btn-loader"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="modal-success">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content success-modal">
+                <div class="success-animation">
+                    <div class="success-particles">
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <svg class="checkmark" viewBox="0 0 52 52">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                    </svg>
+                </div>
+                <h3>Message Sent Successfully!</h3>
+                <p>Thank you for reaching out! Our team will review your project details and get back to you
+                    <strong>within 24 hours</strong>.
+                </p>
+                <div class="success-info">
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Response within 24 hours</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Check your inbox</span>
+                    </div>
+                </div>
+                <button class="btn-primary magnetic modal-close-btn" aria-label="Close success message">
+                    <span class="btn-text">Got it!</span>
+                    <span class="btn-icon"><i class="fas fa-check"></i></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Talent Acquisition Portal Modal -->
+    <div class="modal" id="modal-talent-portal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content talent-portal-modal">
+                <button class="modal-close magnetic" aria-label="Close talent portal"><i class="fas fa-times"></i></button>
+                
+                <!-- Login Section (shown when not logged in) -->
+                <div id="talentLoginSection" class="talent-section">
+                    <div class="modal-header">
+                        <span class="modal-label">Talent Acquisition</span>
+                        <h3>HR <span class="gradient-text">Portal</span></h3>
+                        <p class="modal-subtitle">Sign in to manage job applications</p>
+                    </div>
+                    <div class="talent-login-box">
+                        <button type="button" class="social-login-btn google-btn" id="hrGoogleLoginBtn">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                            </svg>
+                            <span>Sign in with Google</span>
+                        </button>
+                        <p class="login-note"><i class="fas fa-lock"></i> Only authorized HR emails can access</p>
+                    </div>
+                </div>
+
+                <!-- Dashboard Section (shown when logged in) -->
+                <div id="talentDashboardSection" class="talent-section" style="display: none;">
+                    <div class="modal-header">
+                        <div class="dashboard-header">
+                            <div>
+                                <span class="modal-label">Talent Acquisition</span>
+                                <h3>Applications <span class="gradient-text">Dashboard</span></h3>
+                            </div>
+                            <div class="hr-user-info">
+                                <img id="hrUserPhoto" src="" alt="HR User" class="hr-avatar">
+                                <span id="hrUserName"></span>
+                                <button id="hrLogoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Cards -->
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon pending"><i class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="pendingCount">0</span>
+                                <span class="stat-label">Pending</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon reviewing"><i class="fas fa-eye"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="reviewingCount">0</span>
+                                <span class="stat-label">Reviewing</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon shortlisted"><i class="fas fa-star"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="shortlistedCount">0</span>
+                                <span class="stat-label">Shortlisted</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon rejected"><i class="fas fa-times-circle"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="rejectedCount">0</span>
+                                <span class="stat-label">Rejected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="reviewing">Reviewing</button>
+                        <button class="filter-btn" data-filter="shortlisted">Shortlisted</button>
+                        <button class="filter-btn" data-filter="rejected">Rejected</button>
+                        <button class="filter-btn" data-filter="hired">Hired</button>
+                    </div>
+
+                    <!-- Applications List -->
+                    <div class="applications-list" id="applicationsList">
+                        <div class="loading-applications">
+                            <div class="loading-spinner"></div>
+                            <span>Loading applications...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Applicant Tracking Portal Modal -->
+    <div class="modal" id="modal-applicant-portal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content applicant-portal-modal">
+                <button class="modal-close magnetic" aria-label="Close applicant portal"><i class="fas fa-times"></i></button>
+                
+                <!-- Login Section -->
+                <div id="applicantLoginSection" class="talent-section">
+                    <div class="modal-header">
+                        <span class="modal-label">Application Status</span>
+                        <h3>Track Your <span class="gradient-text">Application</span></h3>
+                        <p class="modal-subtitle">Sign in to check your application status</p>
+                    </div>
+                    <div class="talent-login-box">
+                        <div class="track-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <button type="button" class="social-login-btn google-btn" id="applicantGoogleLoginBtn">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                            </svg>
+                            <span>Sign in with Google</span>
+                        </button>
+                        <p class="login-note"><i class="fas fa-info-circle"></i> Use the same email you applied with</p>
+                    </div>
+                </div>
+
+                <!-- Application Status Section -->
+                <div id="applicantStatusSection" class="talent-section" style="display: none;">
+                    <div class="modal-header">
+                        <div class="dashboard-header">
+                            <div>
+                                <span class="modal-label">Application Status</span>
+                                <h3>Your <span class="gradient-text">Applications</span></h3>
+                            </div>
+                            <div class="hr-user-info">
+                                <img id="applicantUserPhoto" src="" alt="User" class="hr-avatar">
+                                <span id="applicantUserName"></span>
+                                <button id="applicantLogoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User's Applications -->
+                    <div class="my-applications" id="myApplicationsList">
+                        <div class="loading-applications">
+                            <div class="loading-spinner"></div>
+                            <span>Loading your applications...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Detail Modal -->
+    <div class="modal" id="modal-application-detail">
+        <div class="modal-backdrop"></div>
+        <div class="modal-container">
+            <div class="modal-content application-detail-modal">
+                <button class="modal-close magnetic" aria-label="Close application detail"><i class="fas fa-times"></i></button>
+                <div class="modal-header">
+                    <span class="modal-label">Application Details</span>
+                    <h3 id="detailApplicantName">Applicant Name</h3>
+                    <div class="applicant-status-badge" id="detailStatusBadge">Pending</div>
+                </div>
+                <div class="modal-body application-details-body" id="applicationDetailsBody">
+                    <!-- Details will be populated by JS -->
+                </div>
+                <div class="modal-footer application-actions">
+                    <select id="statusSelect" class="status-select">
+                        <option value="pending">Pending</option>
+                        <option value="reviewing">Reviewing</option>
+                        <option value="shortlisted">Shortlisted</option>
+                        <option value="interview">Interview Scheduled</option>
+                        <option value="hired">Hired</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <button id="updateStatusBtn" class="btn-primary magnetic">
+                        <span class="btn-text">Update Status</span>
+                        <span class="btn-icon"><i class="fas fa-save"></i></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919353096264?text=Hi%20LuxEre!%20I'm%20interested%20in%20your%20services." 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span class="whatsapp-tooltip">Chat with us!</span>
+    </a>
+
+    <!-- Track Application Floating Button -->
+    <button class="track-app-float" data-modal="applicant-portal" aria-label="Track your application">
+        <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+        <span class="track-tooltip">Track Application</span>
+    </button>
+
+    <!-- HR Portal Floating Button -->
+    <button class="hr-portal-float" data-modal="talent-portal" aria-label="Open HR Portal">
+        <i class="fas fa-user-tie" aria-hidden="true"></i>
+        <span class="hr-tooltip">HR Portal</span>
+    </button>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Scroll back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
